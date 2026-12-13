@@ -1,0 +1,57 @@
+/* Pixel controls sit at the edges; the center stays open for aiming. */
+.touch-only{display:none}
+.touch-mode .touch-only{display:block}
+.touch-mode{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.touch-mode button,.touch-mode .slot{touch-action:manipulation}
+.touch-mode input{user-select:text}
+.touch-mode #game,#touch-controls button,#touch-pad{touch-action:none}
+#touch-controls{position:fixed;inset:0;z-index:5;pointer-events:none;--touch-bottom:calc(100px + env(safe-area-inset-bottom));--edge:16px}
+#touch-controls button,#touch-pad{pointer-events:auto}
+#touch-controls button{min-height:48px;padding:8px;color:#fff;background:#19271cbf;border:2px solid #d0d7c278;box-shadow:inset 0 2px #ffffff26,0 2px #132115;font-size:14px;text-align:center;font-weight:600;transition:none}
+#touch-controls button:hover{transform:none}
+#touch-controls button.pressed,#touch-controls button[aria-pressed=true]{background:#88ad5c;color:#14200d;border-color:#e2f3bb}
+.touch-top{position:absolute;right:calc(var(--edge) + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));display:flex;gap:6px}
+.touch-left{position:absolute;left:calc(var(--edge) + env(safe-area-inset-left));bottom:var(--touch-bottom);width:132px}
+.touch-toggles{display:flex;gap:6px;margin-bottom:10px}.touch-toggles button{flex:1;padding:6px 2px!important;font-size:12px!important}
+#touch-pad{width:132px;height:132px;border:2px solid #d1ddbe88;border-radius:50%;background:radial-gradient(circle,#b3c99429 30%,#14241c88 31%);display:grid;place-items:center;position:relative}
+#touch-pad::before,#touch-pad::after{content:'';position:absolute;background:#d1ddbe30}#touch-pad::before{height:1px;width:100%}#touch-pad::after{height:100%;width:1px}
+#touch-stick{width:50px;height:50px;border:2px solid #d5e7b68c;border-radius:50%;background:#b8ce8b66;pointer-events:none}
+.touch-actions{position:absolute;right:calc(var(--edge) + env(safe-area-inset-right));bottom:var(--touch-bottom);display:grid;grid-template-columns:64px 64px;gap:8px}
+.touch-actions button{height:60px}.touch-actions small{display:block;font-size:10px;font-weight:400;margin-top:3px}
+.touch-mode #hint{display:none}
+.touch-mode #hotbar{bottom:calc(10px + env(safe-area-inset-bottom));max-width:calc(100vw - 20px);width:min(480px,calc(100vw - 20px));padding:3px;gap:2px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.touch-mode #hotbar .slot{width:100%;height:44px;min-width:0;padding:0}.touch-mode #hotbar .slot img{width:28px;height:28px}.touch-mode #hotbar .key{display:none}
+.touch-mode #survival{bottom:calc(64px + env(safe-area-inset-bottom));width:min(460px,calc(100vw - 24px))}
+.touch-mode #meters{gap:10px}.touch-mode .pixel-meter,.touch-mode .pixel-meter img{width:14px;height:14px}
+.touch-mode #item-name{bottom:calc(96px + env(safe-area-inset-bottom));font-size:12px;pointer-events:none}
+.touch-mode #world-tag{left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));font-size:10px;display:block;max-width:42vw;pointer-events:none}.touch-mode #world-state{display:block;margin-top:5px;font-size:10px}
+.touch-mode #autosave-status{top:calc(68px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));font-size:12px}
+.touch-mode #toast{top:calc(80px + env(safe-area-inset-top));max-width:calc(100vw - 28px);font-size:12px;padding:10px 14px}
+.touch-mode #target-label{font-size:12px;pointer-events:none}
+.touch-mode .screen{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));height:100%;height:100dvh}
+.touch-mode .dialog,.touch-mode .worlds-panel{width:min(660px,100%);max-height:100%;overflow:auto;padding:20px}
+.touch-mode .dialog>button,.touch-mode .world-actions button,.touch-mode .worlds-footer button{min-height:44px;font-size:14px}
+.touch-mode .dialog p,.touch-mode .help-copy,.touch-mode .world-info p,.touch-mode #worlds-note{font-size:14px;line-height:1.6}
+.touch-mode input,.touch-mode select{font-size:16px!important;min-height:44px}.touch-mode .setting{font-size:14px;flex-wrap:wrap;gap:12px}
+.touch-mode #menu{overflow:auto;background:linear-gradient(90deg,#102217cc,#10221755)}
+.touch-mode #menu .topline{position:static;margin:8px 10px 24px;justify-content:space-between;gap:12px}.touch-mode .topline>span{display:none}.touch-mode .hero{position:relative;left:auto;top:auto;transform:none;width:min(520px,100%);margin:0 auto;padding:12px}
+.touch-mode .hero h1{font-size:clamp(56px,12vw,84px)}.touch-mode .hero .splash{display:none}.touch-mode .hero>p{font-size:16px;line-height:1.6;margin:24px 0 18px}
+.touch-mode .menu-buttons{width:100%;gap:10px}.touch-mode .menu-buttons button{font-size:14px;min-height:48px;padding:12px}
+.touch-mode .seed-label{font-size:12px;letter-spacing:0;grid-template-columns:90px 1fr}.touch-mode .import-link{font-size:14px;min-height:44px;padding:12px 0}.touch-mode .menu-note{font-size:10px;flex-wrap:wrap;letter-spacing:.5px}.touch-mode .bottomline{position:static;margin:24px 12px 8px;display:block;font-size:10px;line-height:1.6}.touch-mode .bottomline span{display:block}
+.touch-mode .inventory-panel{width:min(710px,100%);max-height:100%;padding:12px;overflow:auto;overscroll-behavior:contain;scroll-padding-top:155px}
+.touch-mode .inv-heading{position:sticky;top:-12px;z-index:4;background:#c6c6c6;padding:10px 0 4px;align-items:center}.touch-mode .inv-heading h2{font-size:28px;margin:0}.touch-mode .inv-heading .eyebrow{display:none}.touch-mode #inv-close{min-width:48px;min-height:44px}
+.touch-mode .player-preview{display:none}.touch-mode .inv-top{display:block;margin:12px 0}.touch-mode .craft-row{justify-content:center}
+.touch-mode .slot-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}.touch-mode .slot-grid .slot{height:44px;min-width:0;padding:0}.touch-mode .slot-grid img{width:28px;height:28px}
+.touch-mode #craft-grid .slot{width:48px;height:48px}.touch-mode #craft-output{width:56px;height:56px}.touch-mode #clear-grid{font-size:14px;min-height:44px}
+.touch-mode #recipes{max-height:220px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.touch-mode #recipes .recipe{width:100%;font-size:14px;padding:8px;min-height:64px}.touch-mode #recipes .recipe small{font-size:12px}.touch-mode .recipe-label{font-size:12px}
+.touch-mode #equipment{flex-wrap:wrap;font-size:12px;gap:8px}.touch-mode #armor-points{font-size:12px}.touch-mode #armor-slots .slot{width:44px;height:44px}
+.touch-mode .inv-tip{font-size:12px;line-height:1.5}.touch-mode #cursor-stack{display:none!important}
+#touch-inventory-tools{position:sticky;top:50px;z-index:3;background:#c6c6c6;padding:4px 0 8px;border-bottom:1px solid #999}
+.touch-inventory-modes{display:flex;gap:6px}.touch-inventory-modes button{flex:1;min-height:44px;text-align:center;font-size:14px;padding:6px;background:#ababab;color:#333;box-shadow:none;border:1px solid #777}.touch-inventory-modes button[aria-pressed=true]{background:#344a2c;color:#fff;border-color:#86aa61}
+#touch-carried{display:flex;gap:8px;align-items:center;min-height:36px;font-size:12px;margin-top:6px}#touch-carried img{width:28px;height:28px;image-rendering:pixelated}
+@media(max-width:480px){.touch-mode .slot-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.touch-mode #inv-hotbar{grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid #777;padding-top:10px}.touch-mode #recipes{grid-template-columns:1fr}.touch-mode .controls-grid{grid-template-columns:1fr}.touch-mode #world-tag b{font-size:9px;letter-spacing:1px}.touch-mode #touch-controls{--edge:10px}.touch-mode #touch-controls .touch-top button{font-size:12px;padding:8px}.touch-mode .worlds-footer{flex-direction:column}}
+@media(orientation:landscape) and (max-height:500px){#touch-controls{--touch-bottom:calc(78px + env(safe-area-inset-bottom))}.touch-left{width:116px}#touch-pad{width:116px;height:116px}.touch-toggles{margin-bottom:6px}.touch-mode #survival{width:280px}.touch-mode .pixel-meter,.touch-mode .pixel-meter img{width:12px;height:12px}.touch-mode #hotbar{width:340px}.touch-mode #item-name{bottom:96px}.touch-mode #toast{top:65px}.touch-mode #autosave-status{top:66px}.touch-mode .hero{padding-top:0}.touch-mode #menu .topline{margin-bottom:4px}}
+
+.touch-mode #toast{width:min(420px,calc(100vw - 28px))}.touch-mode .menu-buttons button>span{display:none}
+
+.touch-mode .worlds-panel{display:block}.touch-mode #world-list{overflow:visible;min-height:0}

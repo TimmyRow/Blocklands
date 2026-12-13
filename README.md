@@ -4,6 +4,12 @@ A standalone Minecraft-inspired browser sandbox built with Three.js. Original pr
 
 Run `npm install`, then `npm run dev`. Create a named world or choose any saved world from **Your worlds**. Click **Enter world** to capture the mouse. `npm run build` creates the static release in `dist`; `npm test` exercises world generation, block targeting, inventory, and crafting.
 
+## Smartphones
+
+Open the same game URL in your phone browser. Touch controls turn on automatically, with a manual toggle under Controls & settings. Use the left pad to move, drag the world to look, hold Mine to break blocks, and tap Use to place blocks, eat, equip armor, or open containers. Hold Use for bridging. Hold Jump to jump or swim; Sprint and Sneak toggle on and off. Creative adds a Fly toggle, with Jump to ascend and Sneak to descend. Tap the hotbar to select blocks.
+
+The inventory supports Move, Split / one, and Quick move modes; choose a mode, then tap a slot. Crafting, chests, furnaces, armor, world slots, and backups use the same underlying systems as desktop. Menus scroll in portrait and landscape, with safe-area spacing and larger touch targets. Landscape gives a wider view. Touch defaults to Near view distance and a 1× rendering resolution to reduce GPU load; view distance remains adjustable. Saves stay local to each browser/device; use the existing world backup download/import controls to move a world between devices.
+
 ## Controls
 
 WASD move; mouse look; Space jump/swim/jump out of water; left Shift sneak; hold Ctrl + W or double-tap and hold W to sprint; left mouse hold to mine/attack; right mouse place/use/eat (hold to repeat block placement); E inventory; 1–9 or wheel hotbar; Q drop; middle click pick block; Esc pause; F3 coordinates. In Creative, double-tap Space to fly, then Space/Shift to ascend/descend.
